@@ -180,9 +180,14 @@ Device Drivers -> USB Support -> USB announce new devices\
 Device Drivers -> USB Support -> USB Modem (CDC ACM) support\
 Device Drivers -> USB Support -> USB/IP\
 Device Drivers -> USB Support -> USB/IP -> VHCI HCD\
-Device Drivers -> USB Support -> USB/IP -> Debug messages for USB/IP\
+~~Device Drivers -> USB Support -> USB/IP -> Debug messages for USB/IP~~\
 Device Drivers -> USB Serial Converter Support\
 Device Drivers -> USB Serial Converter Support -> USB FTDI Single port Serial Driver
+
+⚠️ **These instructions have changed.**\
+Previously, it was recommended to enable "Debug messages for USB/IP". However,
+debug messages have a huge negative performance impact on bulk transfers. Enabling debug
+messages is no longer recommended.
 
 In the following command the number '8' is the number of cores to use; run `getconf _NPROCESSORS_ONLN` to find the number of cores.
 
