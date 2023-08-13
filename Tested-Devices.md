@@ -1,23 +1,28 @@
 | Device ID | Description                                       | USB version | Result             | Reason                                            |
 |-----------|---------------------------------------------------|-------------|--------------------|---------------------------------------------------|
 | 0403:6001 | Argolis Smartreader (FTDI)                        | 1.1         | :heavy_check_mark: |                                                   |
-| 0718:0081 | Imation Flash Drive                               | 2.0         | :heavy_check_mark: |                                                   |
-| 1845:0104 | Unknown Brand Flash Drive                         | 2.0         | :heavy_check_mark: |                                                   |
-| 0951:1666 | Kingston DataTraveler 100                         | 3.0 / 3.1   | :heavy_check_mark: |                                                   |
-| 050d:0012 | Belkin F8T012 Bluetooth Adapter                   | 2.0         | :heavy_check_mark: |                                                   |
-| 1050:0407 | Yubikey 5                                         | 2.0         | :heavy_check_mark: |                                                   |
-| 0529:0620 | SafeNet Aladdin Token                             | 2.0         | :heavy_check_mark: |                                                   |
-| 2e04:c025 | HMD Global Nokia 9 PureView                       | 2.0         | :heavy_check_mark: |                                                   |
-| 1bcf:28a6 | DELL XPS Integrated Webcam                        | 2.0         | :heavy_check_mark: |                                                   |
-| 0c45:6366 | Microdia USB Camera                               | 2.0         | :heavy_check_mark: |                                                   |
 | 0483:374b | STMicroelectronics ST-LINK/V2.1                   | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
-| 10c4:ea60 | Silicon Labs CP210x UART Bridge                   | 1.1         | :heavy_check_mark: | WSL: Driver present in kernel 5.10.102.1          |
-| 1915:7777 | Nordic Semiconductor ASA Crazyradio PA USB Dongle | 1.1         | :heavy_check_mark: |                                                   |
-| 0781:5588 | SanDisk Corp. USB Extreme Pro                     | 3.0 / 3.1   | :heavy_check_mark: |                                                   |
-| f055:9800 | MicroPython Pyboard Virtual Comm Port in FS Mode  | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
-| 2e8a:0005 | Pimoroni pico lipo MicroPython Board in FS mode   | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
+| 050d:0012 | Belkin F8T012 Bluetooth Adapter                   | 2.0         | :heavy_check_mark: |                                                   |
+| 0529:0620 | SafeNet Aladdin Token                             | 2.0         | :heavy_check_mark: |                                                   |
+| 0718:0081 | Imation Flash Drive                               | 2.0         | :heavy_check_mark: |                                                   |
+| 0781:5530 | SanDisk Cruzer                                    | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
+| 0781:5581 | SanDisk Ultra                                     | 3.0         | :heavy_exclamation_mark: | [#659](https://github.com/dorssel/usbipd-win/issues/659) Device works running in debug mode |
 | 0781:5583 | SanDisk Ultra Fit                                 | 3.1         | ❌ | [#167](https://github.com/dorssel/usbipd-win/issues/167) Device may work with a USB2 port |
-| 0781:5591 | SanDisk Ultra Flair                               | 3.0         | ❌ | [#167](https://github.com/dorssel/usbipd-win/issues/167) Device reported to work with a USB2 port |
+| 0781:5588 | SanDisk Corp. USB Extreme Pro                     | 3.0 / 3.1   | :heavy_check_mark: |                                                   |
+| 0781:5591 | SanDisk Ultra Flair                               | 3.0                              | :heavy_exclamation_mark: | [#659](https://github.com/dorssel/usbipd-win/issues/659) Device works running in debug mode <br/>[#167](https://github.com/dorssel/usbipd-win/issues/167) Device reported to work with a USB2 port |
+| 090c:1000 | Samsung Flash Drive FIT                           | 3.0         | :heavy_check_mark: |                                                   |
+| 0951:1666 | Kingston DataTraveler 100                         | 3.0 / 3.1   | :heavy_check_mark: |                                                   |
+| 0c45:6366 | Microdia USB Camera                               | 2.0         | :heavy_check_mark: |                                                   |
+| 1050:0407 | Yubikey 5                                         | 2.0         | :heavy_check_mark: |                                                   |
+| 10c4:ea60 | Silicon Labs CP210x UART Bridge                   | 1.1         | :heavy_check_mark: | WSL: Driver present in kernel 5.10.102.1          |
+| 14cd:1212 | CanaKit MicroSD Card Reader                       | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
+| 1845:0104 | Unknown Brand Flash Drive                         | 2.0         | :heavy_check_mark: |                                                   |
+| 1915:7777 | Nordic Semiconductor ASA Crazyradio PA USB Dongle | 1.1         | :heavy_check_mark: |                                                   |
+| 1b1c:1a04 | Corsair Survivor 3.0                              | 3.0         | :heavy_check_mark: |                                                   |
+| 1bcf:28a6 | DELL XPS Integrated Webcam                        | 2.0         | :heavy_check_mark: |                                                   |
+| 2e04:c025 | HMD Global Nokia 9 PureView                       | 2.0         | :heavy_check_mark: |                                                   |
+| 2e8a:0005 | Pimoroni pico lipo MicroPython Board in FS mode   | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
+| f055:9800 | MicroPython Pyboard Virtual Comm Port in FS Mode  | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
 
 #  Device Test Procedure 
 
