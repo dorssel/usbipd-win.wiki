@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-2.0-only
 # WSL
 
 > [!TIP]
-> These instructions have changed since version 4.0.0: you no longer have to install any client-side tooling.
+> These instructions have changed since version 4.0.0; you no longer have to install any client-side tooling.
 
 The command `usbdip list` lists all the USB devices connected to Windows.
 From an administrator command prompt on Windows, run this command.
