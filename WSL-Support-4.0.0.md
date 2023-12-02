@@ -202,27 +202,6 @@ In the following command the number '8' is the number of cores to use; run `getc
 sudo make -j 8 && sudo make modules_install -j 8 && sudo make install -j 8
 ```
 
-Build USB/IP tools.
-
-```bash
-cd tools/usb/usbip
-sudo ./autogen.sh
-sudo ./configure
-sudo make install -j 8
-```
-
-Copy tools libraries location so usbip tools can get them.
-
-```bash
-sudo cp libsrc/.libs/libusbip.so.0 /lib/libusbip.so.0
-```
-
-Install usb.ids so you have names displayed for usb devices.
-
-```bash
-sudo apt-get install hwdata
-```
-
 From the root of the repo, copy the image.
 
 ```bash
