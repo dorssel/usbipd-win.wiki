@@ -193,8 +193,7 @@ Device Drivers -> USB Serial Converter Support -> USB FTDI Single port Serial Dr
 
 > [!NOTE]
 > These instructions have changed.\
-> Previously, it was recommended to enable "Debug messages for USB/IP". However,
-> debug messages have a huge negative performance impact on bulk transfers. Enabling debug
+> Debug messages have a huge negative performance impact on bulk transfers. Enabling debug
 > messages is no longer recommended.
 
 In the following command the number '8' is the number of cores to use; run `getconf _NPROCESSORS_ONLN` to find the number of cores.
