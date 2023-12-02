@@ -96,7 +96,7 @@ Depending on your application, you may need to configure `udev` rules to allow n
 
 After updating your rules run `sudo udevadm control --reload`. If you get an error like "Failed to send reload request: No such file or directory", run `sudo service udev restart`.
 
-## Building your own WSL 2 kernel to add additional drivers
+## Building your own WSL 2 kernel with additional drivers
 
 > [!NOTE]
 > Recent versions of Windows running WSL kernel 5.10.60.1 or later already include support for common scenarios like USB-to-serial adapters and flashing embedded development boards.
