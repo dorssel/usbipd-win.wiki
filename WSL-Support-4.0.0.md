@@ -41,8 +41,7 @@ BUSID  DEVICE                                      STATE
 5-2    Surface Ethernet Adapter                    Not shared
 ```
 
-Note that sharing a device is persistent; i.e., it survives reboots.
-You will have to do it only once, per device.
+Note that sharing a device is persistent; it survives reboots. You will have to do it only once, per device.
 
 Close the administrator command prompt; further commands do not require special privileges.
 
