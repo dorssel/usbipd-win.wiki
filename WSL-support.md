@@ -1,71 +1,68 @@
 <!--
 SPDX-FileCopyrightText: Microsoft Corporation
+SPDX-FileCopyrightText: Frans van Dorsselaer
 
 SPDX-License-Identifier: GPL-2.0-only
 -->
 
-# WSL setup
+# WSL
 
-## WSL version
+> [!TIP]
+> These instructions have changed since version 4.0.0; you no longer have to install any client-side tooling.
 
-Running uname -a from within WSL should report a kernel version of 5.10.60.1 or later. You’ll need to be running a WSL 2 distro.
-
-## USB/IP client tools
-
-From within WSL, install the user space tools for USB/IP and a database of USB hardware identifiers. On Ubuntu 20.04 LTS, run these commands:
-
-```bash
-sudo apt install linux-tools-virtual hwdata
-sudo update-alternatives --install /usr/local/bin/usbip usbip `ls /usr/lib/linux-tools/*/usbip | tail -n1` 20
-```
-
-⚠️ **These instructions have changed.**\
-Updating to `usbipd-win` version 2.0.0 or higher will require these new instructions, even if the old instructions were followed before.
-
-ℹ️ **Installing package updates.**\
-After installing package updates (e.g. with `apt upgrade`), you may have to run `update-alternatives` again to re-enable the `usbip` command.
-
-ℹ️ **Other distributions.**\
-For other distributions a different `usbip` client package may be required. In any case, make sure that the resulting `usbip` command is in the PATH for user root; for example by adjusting the above `update-alternatives`. Please search the (possibly closed) [issues](https://github.com/dorssel/usbipd-win/issues?q=is%3Aissue) to see if instructions for your distribution are already known.
-
-## udev
-
-Note that depending on your application, you may need to configure udev rules to allow non-root users to access the device. Rules to enable a device must be in place before connecting the device. As a common example for using embedded devices with openocd copy share/openocd/contrib60-openocd.rules to the /etc/udev/rules.d folder. 
-
-After updating your rules run `udevadm control --reload`. If you get an error that "Failed to send reload request: No such file or directory", run `sudo service udev restart` then run it again.
-
-# WSL convenience commands
-
-After following the setup instructions above and installing usbipd in Windows, you can use the usbipd WSL convenience commands to easily attach devices to a WSL instance and view which distributions devices are attached to.
-
-First ensure a WSL command prompt is open. This will keep the WSL 2 lightweight VM active.
-
-From an administrator command prompt on Windows, run this command. It will list all the USB devices connected to Windows.
+The command `usbipd list` lists all the USB devices connected to Windows.
+From an administrator command prompt on Windows, run this command.
 
 ```pwsh
-> usbipd wsl list
+> usbipd list
 BUSID  DEVICE                                      STATE
-1-7    USB Input Device                            Not attached
-4-4    STMicroelectronics STLink dongle, STMic...  Not attached
-5-2    Surface Ethernet Adapter                    Not attached
+1-7    USB Input Device                            Not shared
+4-4    STMicroelectronics STLink dongle, STMic...  Not shared
+5-2    Surface Ethernet Adapter                    Not shared
 ```
 
-Select the bus ID of the device you’d like to attach to WSL and run this command. You’ll be prompted by WSL for a password to run a sudo command.
+The command `usbipd bind` shares a device, allowing it to be attached to WSL. This requires administrator privileges.
+Select the bus ID of the device you would like to use in WSL and run this command. 
+
 ```pwsh
-> usbipd wsl attach --busid 4-4
-[sudo] password for user:
+> usbipd bind --busid 4-4
 ```
 
-Now we can run list again and see the device is shared with WSL.
+Verify that the device is shared.
+
 ```pwsh
-> usbipd wsl list
+> usbipd list
 BUSID  DEVICE                                      STATE
-1-7    USB Input Device                            Not attached
-4-4    STMicroelectronics STLink dongle, STMic...  Attached - Ubuntu
-5-2    Surface Ethernet Adapter                    Not attached
+1-7    USB Input Device                            Not shared
+4-4    STMicroelectronics STLink dongle, STMic...  Shared
+5-2    Surface Ethernet Adapter                    Not shared
 ```
 
-From within WSL, run lsusb to list the attached USB devices. You should see the device you just attached and be able to interact with it using normal Linux tools. 
+Note that sharing a device is persistent; it survives reboots. You will have to do it only once, per device.
+
+Close the administrator command prompt; further commands do not require special privileges.
+
+Open a normal command prompt on Windows. Additionally, ensure a WSL command prompt is open; this will keep the WSL 2 lightweight VM active.
+
+The command `usbipd attach --wsl` attaches a USB device to WSL.
+As long as the device is attached to WSL, it cannot be used by Windows. Once attached to WSL, you can use the device in any WSL 2 distribution.
+From the Windows command prompt run this command.
+
+```pwsh
+> usbipd attach --wsl --busid 4-4
+```
+
+Verify that the device is attached.
+
+```pwsh
+> usbipd list
+BUSID  DEVICE                                      STATE
+1-7    USB Input Device                            Not shared
+4-4    STMicroelectronics STLink dongle, STMic...  Attached
+5-2    Surface Ethernet Adapter                    Not shared
+```
+
+From within WSL, run `lsusb` to list the attached USB devices. You should see the device you just attached and be able to interact with it using normal Linux tools. 
 
 ```bash
 $ lsusb
@@ -74,26 +71,32 @@ Bus 001 Device 002: ID 0483:374b STMicroelectronics ST-LINK/V2.1
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
 
-`wsl detach` can be used to stop sharing the device. The device will also
-automatically stop sharing if it is unplugged or the computer is restarted.
+The command `usbipd detach` detaches a device from WSL. Once detached, the device can be used by Windows again.
+The device will also be detached when it is unplugged or when WSL is restarted.
 
 ```pwsh
-> usbipd wsl detach --busid 4-4
+> usbipd detach --busid 4-4
 
-> usbipd wsl list
+> usbipd list
 BUSID  DEVICE                                      STATE
-1-7    USB Input Device                            Not attached
-4-4    STMicroelectronics STLink dongle, STMic...  Not attached
-5-2    Surface Ethernet Adapter                    Not attached
+1-7    USB Input Device                            Not shared
+4-4    STMicroelectronics STLink dongle, STMic...  Shared
+5-2    Surface Ethernet Adapter                    Not shared
 ```
 
-Use the `--help` to learn more about these convenience commands. In particular,
-the `--distribution` and `--usbippath` options can be useful to customize how
-the WSL commands are invoked.
+Use the `--help`  option to learn more about these commands.
 
-# Building your own USB/IP enabled WSL 2 kernel
+## udev
 
-_Recent versions of Windows running WSL kernel 5.10.60.1 or later already include support for common scenarios like USB-to-serial adapters and flashing embedded development boards. If you're trying to do one of these tasks on Ubuntu, you can avoid recompiling the kernel by following the WSL Setup instructions at the top of this page. If you require special drivers, you'll need to build your own kernel for WSL 2._
+Depending on your application, you may need to configure `udev` rules to allow non-root users to access the device. Rules to enable a device must be in place before attaching the device. As a common example, for using embedded devices with `openocd`, copy `share/openocd/contrib60-openocd.rules` to the `/etc/udev/rules.d` folder. 
+
+After updating your rules run `sudo udevadm control --reload`. If you get an error like "Failed to send reload request: No such file or directory", run `sudo service udev restart`.
+
+## Building your own WSL 2 kernel with additional drivers
+
+> [!NOTE]
+> Recent versions of Windows running WSL kernel 5.10.60.1 or later already include support for common scenarios like USB-to-serial adapters and flashing embedded development boards.
+> Only if you require special drivers will you need to build your own kernel for WSL 2.
 
 Update WSL:
 
@@ -142,7 +145,10 @@ Install prerequisites.
 sudo apt install build-essential flex bison libssl-dev libelf-dev libncurses-dev autoconf libudev-dev libtool
 ```
 
-Clone kernel that matches wsl version. To find the version you can run.
+> [!NOTE]
+> Depending on the drivers you will select below, additional packages may be required.
+
+Clone kernel that matches WSL version. To find the version you can run.
 
 ```bash
 uname -r
@@ -184,36 +190,15 @@ Device Drivers -> USB Support -> USB/IP -> VHCI HCD\
 Device Drivers -> USB Serial Converter Support\
 Device Drivers -> USB Serial Converter Support -> USB FTDI Single port Serial Driver
 
-⚠️ **These instructions have changed.**\
-Previously, it was recommended to enable "Debug messages for USB/IP". However,
-debug messages have a huge negative performance impact on bulk transfers. Enabling debug
-messages is no longer recommended.
+> [!NOTE]
+> These instructions have changed.\
+> Debug messages have a huge negative performance impact on bulk transfers. Enabling debug
+> messages is no longer recommended.
 
 In the following command the number '8' is the number of cores to use; run `getconf _NPROCESSORS_ONLN` to find the number of cores.
 
 ```bash
 sudo make -j 8 && sudo make modules_install -j 8 && sudo make install -j 8
-```
-
-Build USB/IP tools.
-
-```bash
-cd tools/usb/usbip
-sudo ./autogen.sh
-sudo ./configure
-sudo make install -j 8
-```
-
-Copy tools libraries location so usbip tools can get them.
-
-```bash
-sudo cp libsrc/.libs/libusbip.so.0 /lib/libusbip.so.0
-```
-
-Install usb.ids so you have names displayed for usb devices.
-
-```bash
-sudo apt-get install hwdata
 ```
 
 From the root of the repo, copy the image.
