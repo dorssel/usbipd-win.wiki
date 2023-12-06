@@ -14,7 +14,7 @@ SPDX-License-Identifier: GPL-2.0-only
 > [!TIP]
 > These instructions have changed since version 4.0.0; you no longer have to install any client-side tooling.
 
-The command `usbdip list` lists all the USB devices connected to Windows.
+The command `usbipd list` lists all the USB devices connected to Windows.
 From an administrator command prompt on Windows, run this command.
 
 ```pwsh
@@ -25,7 +25,7 @@ BUSID  DEVICE                                      STATE
 5-2    Surface Ethernet Adapter                    Not shared
 ```
 
-The command `usbdip bind` shares a device, allowing it to be attached to WSL. This requires administrator privileges.
+The command `usbipd bind` shares a device, allowing it to be attached to WSL. This requires administrator privileges.
 Select the bus ID of the device you would like to use in WSL and run this command. 
 
 ```pwsh
@@ -143,11 +143,14 @@ sudo apt update
 sudo apt upgrade
 ```
 
-Install prerequisites. Note that depending on the drivers you will select below, additional packages may be required.
+Install prerequisites.
 
 ```bash
 sudo apt install build-essential flex bison libssl-dev libelf-dev libncurses-dev autoconf libudev-dev libtool
 ```
+
+> [!NOTE]
+> Depending on the drivers you will select below, additional packages may be required.
 
 Clone kernel that matches WSL version. To find the version you can run.
 
