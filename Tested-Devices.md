@@ -25,15 +25,19 @@
 | 2e8a:0005 | Pimoroni pico lipo MicroPython Board in FS mode   | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
 | f055:9800 | MicroPython Pyboard Virtual Comm Port in FS Mode  | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
 
-#  Device Test Procedure 
+#  Device Test Procedure
 
-## Preparation 
+## Preparation
+
 Before testing new devices, please configure your machine and verify your setup with at least one other known good device.
 
-### Verify WSL version
-(from a Windows prompt
+Open a command prompt to your WSL distribution and leave it open throughout this entire procedure; this ensures that WSL and your distribution remain active.
 
-- [ ] `wsl --list --verbose`  
+### Verify WSL version
+
+From a normal (non-Administrator) Windows prompt, run the following
+
+- [ ] `wsl --list --verbose`\
   Verify that you are running as WSL version 2
 ```
   NAME      STATE           VERSION
@@ -42,29 +46,36 @@ Before testing new devices, please configure your machine and verify your setup 
 
 ## Verify device
 
-- [ ]  Plug the USB device into a USB port  
+- [ ] Plug the USB device into a USB port\
   Verify that the device is connected and recognized by Windows
 
-### Share usb device
-From a Windows **Elevated** prompt (run as Administrator), run the following 
+### Share and attach USB device
 
+From a Windows **Elevated** prompt (run as Administrator), run the following
 
-- [ ] `usbipd list`  
-  Verify that the device is visible and note the BUSID
-- [ ] `usbipd wsl list`  
-  Verify that the device is visible, and listed as **'Not attached'**
-- [ ] `usbipd wsl attach --busid <BUSID>`  
-  Verify that the device state is now **`Shared`**
-- [ ] `usbipd wsl list`  
-  Verify that the device is visible, and listed as **'Attached - Ubuntu'** (name of your distro may vary)
+- [ ] `usbipd list`\
+  Verify that the device is visible and listed as **'Not shared'**; note the BUSID
+- [ ] `usbipd bind --busid <BUSID>`\
+  This allows the device to be attached to a client later
+- [ ] `usbipd list`\
+  Verify that the device is visible and listed as **'Shared'**
 
+From a normal (non-Administrator) Windows prompt, run the following
+
+- [ ] `usbipd attach --wsl --busid <BUSID>`\
+  This will attach the device to WSL
+- [ ] `usbipd list`\
+  Verify that the device is visible, and listed as **'Attached'**
 
 ### Verify USB available in WSL
  
 Below steps are based on Ubuntu, details may vary for other distros.
-#### All USB device types 
 
-- [ ] `lsusb`  
+#### All USB device types
+
+From the WSL command prompt you opened earlier, run the following
+
+- [ ] `lsusb`\
   Verify that the device is visible
     ```log
     jos@contoso:/mnt/c/Users/jos$ lsusb
@@ -72,7 +83,7 @@ Below steps are based on Ubuntu, details may vary for other distros.
     Bus 001 Device 002: ID f055:9800 MicroPython Pyboard Virtual Comm Port in FS Mode
     Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
     ```
-- [ ] `dmesg | tail`  
+- [ ] `dmesg | tail`\
   There should be a recent message indicating that the the device has been discovered similar to the example below.
     ``` log
     jos@contoso:/mnt/c/Users/jos$ dmesg | tail
@@ -89,15 +100,18 @@ Below steps are based on Ubuntu, details may vary for other distros.
     ```
 
 #### USB serial port devices
-- [ ] `ls /dev/tty*`  
+
+- [ ] `ls /dev/tty*`\
   Verify that the device is visible as `/tty/S<n>` or `/tty/ACM<n>`
 
 For terminal like devices:
-- [ ] `screen /dev/ttyACM0 115200`  
-  Verify that you can connect to the device and interact or send / receive .
+
+- [ ] `screen /dev/ttyACM0 115200`\
+  Verify that you can connect to the device and interact or send/receive.
 
 #### USB Composite Devices:
-- [ ] run `lsusb --tree`  
+
+- [ ] run `lsusb --tree`\
   Verify that all expected USB interfaces are shown, such as mass storage and communication devices
     ```log
     jos@contoso:/mnt/c/Users/jos$ lsusb --tree
@@ -107,5 +121,4 @@ For terminal like devices:
         |__ Port 1: Dev 2, If 0, Class=Mass Storage, Driver=, 12M
         |__ Port 1: Dev 2, If 1, Class=Communications, Driver=cdc_acm, 12M
         |__ Port 1: Dev 2, If 2, Class=CDC Data, Driver=cdc_acm, 12M
-    ``` 
-  
+    ```
