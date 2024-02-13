@@ -20,6 +20,7 @@
 | 1915:7777 | Nordic Semiconductor ASA Crazyradio PA USB Dongle | 1.1         | :heavy_check_mark: |                                                   |
 | 1b1c:1a04 | Corsair Survivor 3.0                              | 3.0         | :heavy_check_mark: |                                                   |
 | 1bcf:28a6 | DELL XPS Integrated Webcam                        | 2.0         | :heavy_check_mark: |                                                   |
+| 20a0:42b2 | Nitrokey 3                                        |             | :heavy_check_mark: |                                                   |
 | 2207:0006 | Rockchip RV1126                                   | 2.0         | :heavy_check_mark: | For ADB mode see https://github.com/dorssel/usbipd-win/issues/807#issuecomment-1870912937 |                                                  |
 | 2e04:c025 | HMD Global Nokia 9 PureView                       | 2.0         | :heavy_check_mark: |                                                   |
 | 2e8a:0005 | Pimoroni pico lipo MicroPython Board in FS mode   | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
