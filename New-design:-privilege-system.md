@@ -45,9 +45,12 @@ B -- No --> D{Does the device match an allow rule?}
 
 D -- Yes --> E{Does the device match a deny rule?}
 E -- Yes --> F[Don't list the device, or 'not found' for attach]
+D -- No --> F
 E -- No --> G[Only for `attach`, not for `list`:\nBind the device 'as if' `usbipd bind`]
 G --> C
 ```
+
+From the diagram it is clear that the addition only affects devices that are currently unbound. And that the effect is that the device ends up to be bound (in the old sense). Hence, the feature could be called "auto-bind" and the rules "auto-bind" rules.
 
 ## Considerations
 
