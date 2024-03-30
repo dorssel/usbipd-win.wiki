@@ -45,7 +45,7 @@ B -- No --> D{Does the device match an allow rule?}
 
 D -- Yes --> E{Does the device match a deny rule?}
 E -- Yes --> F[Don't list the device, or 'not found' for attach]
-E -- No --> G[Bind the device 'as if' `usbipd bind`]
+E -- No --> G[Only for `attach`, not for `list`:\nBind the device 'as if' `usbipd bind`]
 G --> C
 ```
 
