@@ -34,7 +34,7 @@ With the new privilege system, if a device is not bound but is explicitly allowe
 
 This also means that a "deny" has no effect on currently bound devices.
 
-## Flow
+# Flow
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,7 @@ G --> C
 
 From the diagram it is clear that the addition only affects devices that are currently unbound. And that the effect is that the device ends up to be bound (in the old sense). Hence, the feature could be called "auto-bind" and the rules "auto-bind" rules.
 
-## Considerations
+# Considerations
 
 1) `usbipd-win` has a lot of current users. Changing "too much" results in many reported issues from people that are used to old syntax (tried and tested...). Therefore, any additions should be just that: "additions", not "changes".
 2) the addition with this design is "device centric". Although it *could* be used in the future to add selectors for "clients" (e.g., based on IP). That is currently out of scope. Maybe (just maybe) in the future "firewall-like" selection rules may be added, or a separate "client centric" rule system will be added.
@@ -61,7 +61,7 @@ From the diagram it is clear that the addition only affects devices that are cur
 5) The way devices are bound/attached in the current code requires bookkeeping in the registry. This is not affected by this addition. It was the reason to make the rules "auto-bind" rules. The rules take effect by utilizing the current bookkeeping mechanism.
 6) devices that are auto-bound by this new feature will *not* support auto-binding with `--force`. Forced binding (i.e., permanently replacing the device driver with the stub drivers) will always require explicit Administrator `usbipd bind --force`. Forced binding is needed only when incompatible USB filter drivers are present; it has always been a workaround, not intended practice.
 
-## Use cases
+# Use cases
 
 1) As a developer, I use a lot of different devices. I have a dedicated USB port where I plug in devices under development. I do not want to have to use Administrator prompts for every individual device. I just want to be able to attach all devices plugged into that specific USB port. Use: `usbdip allow add --busid <BUSID>`.
 2) As an administrator I want to allow my non-privileged users to be able to attach a specific device, even though it is currently not plugged in. Use: `usbipd allow add --hardware-id <VID:PID>`.
