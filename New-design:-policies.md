@@ -6,17 +6,18 @@ Draft implementation: https://github.com/dorssel/usbipd-win/pull/916
 
 ```
 usbipd policy list
-usbipd policy add --type <TYPE> --access <ACCESS> [--busid <BUSID>] [--hardware-id <VID:PID>]
+usbipd policy add --effect <EFFECT> --operation <OPERATION> [--busid <BUSID>] [--hardware-id <VID:PID>]
 usbipd policy remove --guid <GUID>
+usbipd policy remove --all
 ```
 
 `add` and `remove` will require Administrator privileges.
 
-For now, `TYPE` must be `Bind` (case insensitive). In the future, it maybe could be `Attach`, ...
+For now, `EFFECT` must be either `Allow` or `Deny` (case insensitive). In the future, it may include `Audit`, ...
 
-`ACCESS` must be either `Allow` or `Deny`. This is extensible, although I do not expect it to be extended ever (maybe `Audit`).
+For now, `OPERATION` must be `AutoBind` (case insensitive). In the future, it maybe could be `Attach`, ...
 
-For `add`, at least one of the selectors must be provided, but both may be provided.
+For `add`, at least one of the condition must be provided (`--busid` or `--hardware-id`), but both may be provided.
 
 New rules (with `add`) will be assigned a GUID, which is listed with `list` and can be used to `remove`.
 
@@ -65,6 +66,6 @@ From the diagram it is clear that the addition only affects devices that are cur
 
 # Use cases
 
-1) As a developer, I use a lot of different devices. I have a dedicated USB port where I plug in devices under development. I do not want to have to use Administrator prompts for every individual device. I just want to be able to attach all devices plugged into that specific USB port. Use: `usbdip policy add --type bind --access allow --busid <BUSID>`.
-2) As an administrator I want to allow my non-privileged users to be able to attach a specific device, even though it is currently not plugged in. Use: `usbipd policy add --type bind --access allow --hardware-id <VID:PID>`.
-3) As an administrator I want to allow my non-privileged developers to be able to attach any device, but deny the company hardware token. Use: `usbdip policy --type bind --access allow --busid <BUSID>` and `usbipd policy add --type bind --access deny --hardware-id <VID:PID>`.
+1) As a developer, I use a lot of different devices. I have a dedicated USB port where I plug in devices under development. I do not want to have to use Administrator prompts for every individual device. I just want to be able to attach all devices plugged into that specific USB port. Use: `usbdip policy add --effect allow --operation AutoBind --busid <BUSID>`.
+2) As an administrator I want to allow my non-privileged users to be able to attach a specific device, even though it is currently not plugged in. Use: `usbipd policy add --effect allow --operation AutoBind --hardware-id <VID:PID>`.
+3) As an administrator I want to allow my non-privileged developers to be able to attach any device, but deny the company hardware token. Use: `usbdip policy --effect allow --operation AutoBind --busid <BUSID>` and `usbipd policy add --effect deny --operation AutoBind --hardware-id <VID:PID>`.
