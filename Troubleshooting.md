@@ -3,14 +3,14 @@
 The first thing to do is to stop the Windows service and try running on a console.
 As an Administrator, run:
 ```pwsh
-sc stop usbipd
+sc.exe stop usbipd
 usbipd server
 ```
 This will allow you to see a lot more logging on the console (see below).
 
 Once you are done troubleshooting, you can stop the console process by pressing `Ctrl+C` and then start the service again:
 ```
-sc start usbipd
+sc.exe start usbipd
 ```
 
 ## Logging
