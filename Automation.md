@@ -25,9 +25,9 @@ Get-UsbipdDevice
 
 ## Example 1
 
-To display a table of BusId and Description of all devices currently attached to WSL:
+To display a table of BusId and Description of all devices currently attached to a client:
 ```pwsh
-Get-UsbipdDevice | Where-Object {$_.IsWslAttached} | Format-Table BusId,Description
+Get-UsbipdDevice | Where-Object {$_.IsAttached} | Format-Table BusId,Description
 ```
 
 ## Example 2
