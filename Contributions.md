@@ -14,9 +14,9 @@ If a file type cannot contain such tags because the format does not allow it (e.
 
 ### Examples
 
-https://github.com/dorssel/usbipd-win/blob/dc07454a3a6de375432c99981018ecaab2bb6a0b/Directory.Packages.props#L2-L6
-https://github.com/dorssel/usbipd-win/blob/dc07454a3a6de375432c99981018ecaab2bb6a0b/Usbipd/Program.cs#L1-L4
-https://github.com/dorssel/usbipd-win/blob/dc07454a3a6de375432c99981018ecaab2bb6a0b/.github/linters/.prettierrc.json.license#L1-L3
+- [XML](https://github.com/dorssel/usbipd-win/blob/dc07454a3a6de375432c99981018ecaab2bb6a0b/Directory.Packages.props#L2-L6)
+- [C#](https://github.com/dorssel/usbipd-win/blob/dc07454a3a6de375432c99981018ecaab2bb6a0b/Usbipd/Program.cs#L1-L4)
+- [JSON (separate license file)](https://github.com/dorssel/usbipd-win/blob/dc07454a3a6de375432c99981018ecaab2bb6a0b/.github/linters/.prettierrc.json.license#L1-L3)
 
 ### Initial copyright
 
@@ -40,4 +40,4 @@ Alternatively, you may add a `SPDX-FileContributor` tag, which feels "less heavy
 
 (from another project)
 
-https://github.com/dorssel/dotnet-debounce/blob/37b7a45297db915962f7a5b4669a8e63750878f6/Debounce/Generic/DebouncedEventArgs.cs#L1-L5
+- [C#](https://github.com/dorssel/dotnet-debounce/blob/37b7a45297db915962f7a5b4669a8e63750878f6/Debounce/Generic/DebouncedEventArgs.cs#L1-L5)
