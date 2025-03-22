@@ -1,6 +1,4 @@
-This is work in progress. Discussion at https://github.com/dorssel/usbipd-win/discussions/910.
-
-Draft implementation: https://github.com/dorssel/usbipd-win/pull/916
+The implementation was released in 4.2.0.
 
 # New commands
 
