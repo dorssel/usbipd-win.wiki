@@ -64,6 +64,6 @@ From the diagram it is clear that the addition only affects devices that are cur
 
 # Use cases
 
-1) As a developer, I use a lot of different devices. I have a dedicated USB port where I plug in devices under development. I do not want to have to use Administrator prompts for every individual device. I just want to be able to attach all devices plugged into that specific USB port. Use: `usbdip policy add --effect allow --operation AutoBind --busid <BUSID>`.
+1) As a developer, I use a lot of different devices. I have a dedicated USB port where I plug in devices under development. I do not want to have to use Administrator prompts for every individual device. I just want to be able to attach all devices plugged into that specific USB port. Use: `usbipd policy add --effect allow --operation AutoBind --busid <BUSID>`.
 2) As an administrator I want to allow my non-privileged users to be able to attach a specific device, even though it is currently not plugged in. Use: `usbipd policy add --effect allow --operation AutoBind --hardware-id <VID:PID>`.
 3) As an administrator I want to allow my non-privileged developers to be able to attach any device, but deny the company hardware token. Use: `usbdip policy --effect allow --operation AutoBind --busid <BUSID>` and `usbipd policy add --effect deny --operation AutoBind --hardware-id <VID:PID>`.
