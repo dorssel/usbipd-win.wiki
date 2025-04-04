@@ -1,5 +1,5 @@
 The following (external, independent) projects are available in case you prefer a
-Grpahical User Interface (GUI) over the default Command Line Interface (CLI):
+Graphical User Interface (GUI) over the default Command Line Interface (CLI):
 
 - [Andrew Leech](https://github.com/andrewleech) has created a [Windows Desktop Application](https://gitlab.com/alelec/wsl-usb-gui).
 - [Dushan Balisson](https://github.com/dushanabe) has created a [Visual Studio Code Extension](https://marketplace.visualstudio.com/items?itemName=thecreativedodo.usbip-connect).
