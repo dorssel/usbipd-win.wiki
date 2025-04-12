@@ -214,4 +214,10 @@ Create a `.wslconfig` file on `/mnt/c/Users/<user>/` and add a reference to the 
 kernel=c:\\users\\<user>\\usbip-bzImage
 ```
 
+Completely shutdown WSL so it will use your custom kernel the next time it starts:
+
+```ps
+wsl --shutdown
+```
+
 Your WSL distro is now ready to use!
