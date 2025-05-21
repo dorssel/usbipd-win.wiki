@@ -40,14 +40,14 @@ This also means that a "deny" has no effect on currently bound devices.
 ```mermaid
 flowchart TD
 
-A[remote `usbip list` or `usbip attach`] --> B{"(in case of list: for each device)\nIs the device bound?"}
+A[remote 'usbip list' or 'usbip attach'] --> B{"(in case of list: for each device)<br/>Is the device bound?"}
 B -- Yes --> C[Use the device: list it or attempt attach]
 B -- No --> D{Does the device match an allow rule?}
 
 D -- Yes --> E{Does the device match a deny rule?}
 E -- Yes --> F[Don't list the device, or 'not found' for attach]
 D -- No --> F
-E -- No --> G[Only for `attach`, not for `list`:\nBind the device 'as if' `usbipd bind`]
+E -- No --> G[Only for 'attach', not for 'list':<br/>Bind the device 'as if' 'usbipd bind']
 G --> C
 ```
 
