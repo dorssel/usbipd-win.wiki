@@ -17,4 +17,4 @@
 | install_monitor | X | X | | Install VBoxUSBMon service (cannot use InstallService because it is kernel mode).<br/>Stopping and deleting is handled by MSI (StopServices / DeleteServices).
 | MSI: InstallServices | | | | Will install `usbipd` service, which depends on VBoxUSBMon.<br/>Schedule custom installation of VBoxUSBMon *before* InstallServices.
 | MSI: StartServices | | | | Will start `usbipd`, which depends on VBoxUSBMon, which will therefore also be started.<br/>Schedule actions that require VBoxUSBMon running *after* StartServices.
-| enable_forced | X | X | | VBoxUSB will not be used after this.<br/>Schedule *after* StartServices, or the forced VBoxUSB will fail to load.<br/>Should be no-op for install, but it can't hurt.
+| enable_forced | X | X | | Schedule *after* StartServices, or the VBoxUSB will fail to load (requires VBoxUSBMon).<br/>Should be no-op for install, but it can't hurt.
