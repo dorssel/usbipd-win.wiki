@@ -12,7 +12,8 @@
 | MSI: InstallFiles | | | | No actions depending on `usbipd` for install, files/registry would not be available.<br/>Schedule any actions *before* InstallServices to ensure they come after all of these.
 | uninstall_stubs (2) | X | X | | Cleanup device tree.
 | install_driver | X | X | | Make (PnP) driver available for future stubs.
-| updated_forced | X | X | | Update driver for forced devices.<br/>Driver will not be loaded, because the device is disabled at this time.<br/>Should be no-op for install, but it can't hurt.
+| update_drivers | X | X | | Update all drivers.<br/>Driver will not be loaded, because the device is disabled at this time.<br/>Should be only forced devices.
+<br/>Should be no-op for install, but it can't hurt.
 | uninstall_old_drivers (2) | X | X | | Cleanup drivers.<br/>Also on install, to clean up after previous versions that did not have this.
 | install_monitor | X | X | | Install VBoxUSBMon service (cannot use InstallService because it is kernel mode).<br/>Stopping and deleting is handled by MSI (StopServices / DeleteServices).
 | MSI: InstallServices | | | | Will install `usbipd` service, which depends on VBoxUSBMon.<br/>Schedule custom installation of VBoxUSBMon *before* InstallServices.
