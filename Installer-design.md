@@ -3,10 +3,10 @@
 | action | install | update/repair | uninstall | remarks
 |:-------|:-------:|:-------------:|:---------:|:-------
 | detach --all | | X | | Stubs will not use VBoxUSB after this.
-| delay (1) | | X | | Delay (1 second) for detach to finish.
+| delay (1) | | X | | Delay (2 seconds) for detach to finish.
 | disable_forced | | X | | VBoxUSB will not be used after this.<br/>NOTE: Must be non-fatal, in case the previous version does not have this!
 | unbind --all | | | X | Stops all sharing (forced or not). VBoxUSB will not be used after this.
-| delay (2) | | | X | Delay (1 second) for unbind to finish.
+| delay (2) | | | X | Delay (2 seconds) for unbind to finish.
 | uninstall_stubs (1) | | | X | Cleanup device tree.
 | uninstall_old_drivers (1) | | | X | Cleanup drivers.
 | uninstall_driver | | | X | Cleanup drivers.
