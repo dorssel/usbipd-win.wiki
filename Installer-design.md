@@ -3,7 +3,7 @@
 | action | install | update/repair | uninstall | remarks
 |:-------|:-------:|:-------------:|:---------:|:-------
 | detach --all | | X | | Stubs will not use VBoxUSB after this.
-| disable_forced | | X | | VBoxUSB will not be used after this.<br/>NOTE:Must wait a bit first for any detach to finish<br/>NOTE: Must be non-fatal, in case the previous version does not have this!
+| disable_forced | | X | | VBoxUSB will not be used after this.<br/>NOTE: Must wait a bit first for any detach to finish<br/>NOTE: Must be non-fatal, in case the previous version does not have this!
 | unbind --all | | | X | Stops all sharing (forced or not). VBoxUSB will not be used after this.
 | uninstall_stubs (1) | | | X | Cleanup device tree.
 | uninstall_old_drivers (1) | | | X | Cleanup drivers.
