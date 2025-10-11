@@ -1,4 +1,4 @@
-# Draft - WIP
+# Implemented in 5.3.0
 
 | action | install | update/repair | uninstall | remarks
 |:-------|:-------:|:-------------:|:---------:|:-------
