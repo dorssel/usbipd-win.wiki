@@ -23,6 +23,7 @@
 | 1bcf:28a6 | DELL XPS Integrated Webcam                        | 2.0         | :heavy_check_mark: |                                                   |
 | 20a0:42b2 | Nitrokey 3                                        |             | :heavy_check_mark: |                                                   |
 | 2207:0006 | Rockchip RV1126                                   | 2.0         | :heavy_check_mark: | For ADB mode see https://github.com/dorssel/usbipd-win/issues/807#issuecomment-1870912937 |                                                  |
+| 2357:0138 | TP-Link USB WiFi Adapter AC1300                   | 3.0         | :heavy_check_mark: | [#1285](https://github.com/dorssel/usbipd-win/issues/1285) |
 | 2e04:c025 | HMD Global Nokia 9 PureView                       | 2.0         | :heavy_check_mark: |                                                   |
 | 2e8a:0005 | Pimoroni pico lipo MicroPython Board in FS mode   | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
 | f055:9800 | MicroPython Pyboard Virtual Comm Port in FS Mode  | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
