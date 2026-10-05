@@ -4,6 +4,7 @@
 | 0483:374b | STMicroelectronics ST-LINK/V2.1                   | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
 | 050d:0012 | Belkin F8T012 Bluetooth Adapter                   | 2.0         | :heavy_check_mark: |                                                   |
 | 0529:0620 | SafeNet Aladdin Token                             | 2.0         | :heavy_check_mark: |                                                   |
+| 058f:6361 | Transcend TS-RDP8K (Alcor Micro Corp. Multimedia Card Reader) | 2.0 | :heavy_check_mark: |                                               |
 | 064F:2AF9 | WIBU CmStick Dongle                               | 3.0         | :heavy_check_mark: | https://github.com/dorssel/usbipd-win/discussions/1282 |
 | 0718:0081 | Imation Flash Drive                               | 2.0         | :heavy_check_mark: |                                                   |
 | 0781:5530 | SanDisk Cruzer                                    | 1.1 / 2.0   | :heavy_check_mark: |                                                   |
